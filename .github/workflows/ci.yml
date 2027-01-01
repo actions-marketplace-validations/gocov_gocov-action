@@ -20,7 +20,7 @@ jobs:
   lint:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - run: shellcheck install.sh globs.sh upload.sh upload-tests.sh scripts/check-pins.sh test/upload_test.sh
       - name: upload.sh and upload-tests.sh unit tests
         run: bash test/upload_test.sh
@@ -64,7 +64,7 @@ jobs:
       # secrets isn't available in step-level `if`, so surface the check here.
       HAVE_GOCOV_TOKEN: ${{ secrets.GOCOV_TOKEN != '' }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: actions/setup-go@v7
         with:
           go-version: stable
